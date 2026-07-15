@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishLens blocked a suspected phishing site</title>
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body>
+    <main>
+      <div class="mark"><img src="assets/logo-mark.svg" alt="" /></div>
+      <p class="eyebrow">SHIELD MODE</p>
+      <h1>PhishLens blocked this site.</h1>
+      <p id="explanation" class="explanation">The destination exactly matched a current, authenticated threat-intelligence entry.</p>
+      <div class="site-card">
+        <span>Blocked destination</span>
+        <strong id="hostname">Checking…</strong>
+        <small id="source"></small>
+      </div>
+      <div id="error" class="error hidden" role="alert"></div>
+      <div class="actions">
+        <button id="back" class="primary" type="button">Go back</button>
+        <button id="allow" type="button">Allow once</button>
+      </div>
+      <button id="settings" class="text-button" type="button">Open Shield settings</button>
+      <p class="privacy">The address stays in browser session memory and is discarded when the browser closes. PhishLens does not send it to the threat provider.</p>
+    </main>
+    <script src="blocked.js"></script>
+  </body>
+</html>

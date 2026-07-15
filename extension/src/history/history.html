@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishLens investigation history</title>
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><img src="assets/logo-mark.svg" alt="" /><span>PhishLens</span><b>Investigation history</b></div>
+      <div class="actions"><button id="clear-button" class="secondary">Clear history</button><button id="compare-button" class="primary" disabled>Compare selected</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><div class="kicker">LOCAL INVESTIGATIONS</div><h1>See what changed.</h1><p>History stays in this browser and is recorded only when you enable it in settings.</p></div>
+        <div class="history-count"><strong id="history-count">0</strong><span>saved scans</span></div>
+      </section>
+      <section id="empty-state" class="empty hidden"><span>⌁</span><h2>No saved investigations</h2><p>Enable local history in PhishLens settings, then scan a page.</p></section>
+      <section id="history-layout" class="layout hidden">
+        <aside>
+          <div class="aside-head"><span>Select two scans to compare</span><b id="selected-count">0 / 2</b></div>
+          <div id="history-list" class="history-list"></div>
+        </aside>
+        <article id="detail-panel" class="detail-panel">
+          <div class="detail-placeholder"><span>↔</span><h2>Choose two investigations</h2><p>Compare their score, coverage, and evidence side by side.</p></div>
+        </article>
+      </section>
+    </main>
+    <script src="history.js"></script>
+  </body>
+</html>

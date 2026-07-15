@@ -1,0 +1,75 @@
+name: Detection quality
+description: False positive, false negative, or confusing risk explanation.
+title: "[Detection]: "
+labels: ["detection-quality"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for scoring, heuristics, threat-intel matches, or visual similarity quality issues.
+        Redact sensitive URLs. Prefer hostname shape and finding names over full live phishing links when possible.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Issue type
+      options:
+        - False positive (benign page scored too high)
+        - False negative (risky page scored too low)
+        - Confusing explanation / recommended next steps
+        - Visual similarity mismatch
+        - Threat-intel match quality
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Edge
+        - Brave
+        - Firefox
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PhishLens version
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: textarea
+    id: site-shape
+    attributes:
+      label: Site shape (redacted)
+      description: Registrable domain pattern, brand being impersonated (if any), and whether the page had a login form. Do not paste credentials or session tokens.
+      placeholder: |
+        Host shape: login.<brand>-support.example
+        Expected brand: Example Bank
+        Page had password field: yes
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed PhishLens result
+      description: Risk level, notable finding IDs/titles, and whether deep scan / threat intel / visual check were enabled.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What a reasonable investigator should have seen instead.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I did not include passwords, cookies, auth tokens, or full HTML.
+          required: true
+        - label: I understand scores are investigative signals, not a guarantee of safety or malice.
+          required: true

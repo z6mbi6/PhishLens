@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishLens settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <a class="brand" href="#main"><img src="assets/logo-mark.svg" alt="" /> <span>PhishLens</span></a>
+      <span class="header-label">Settings</span>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-badge">PRIVACY CONTROL CENTER</div>
+        <h1>Protection you can see.<br /><em>Privacy you control.</em></h1>
+        <p>Core inspection always runs in your browser. Choose if and when PhishLens may ask a public directory for extra domain facts.</p>
+      </section>
+
+      <div id="status" class="status hidden" role="status"></div>
+
+      <section class="settings-card">
+        <div class="card-heading">
+          <div class="heading-icon">⌁</div>
+          <div><div class="kicker">ANALYSIS</div><h2>Scan behavior</h2><p>Control what runs when you inspect a page.</p></div>
+        </div>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Highlight suspicious elements automatically</strong><small>Add a reversible outline to risky forms and hidden elements after each scan.</small></span>
+          <input id="auto-highlight" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Pause risky password submissions after a scan</strong><small>When an authenticated threat match or deterministic brand-impersonation signal is present, ask before the password form is sent. Field values are never read.</small></span>
+          <input id="credential-guard" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Look up domain registration age</strong><small>Sends only the current hostname to RDAP when you explicitly scan a page.</small></span>
+          <input id="domain-age" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Observe suspicious runtime behavior</strong><small>Temporarily monitors sanitized events such as cross-site form submissions, password reads, popup loops, and forced downloads. No values or request bodies are collected.</small></span>
+          <input id="deep-scan" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Collect detailed certificate evidence</strong><small>On Firefox, uses the browser's parsed TLS result. This optional feature needs web-request access to HTTPS pages; Brave reports transport status only.</small></span>
+          <input id="detailed-tls" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Use the local TLS helper on Brave/Chromium</strong><small>When the FastAPI helper is running on 127.0.0.1:8000, send only the hostname to it for an explicit public-port-443 certificate probe. Private and local targets are blocked.</small></span>
+          <input id="local-tls-helper" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Keep local investigation history</strong><small>Save up to 50 sanitized reports in this browser so you can compare scans over time.</small></span>
+          <input id="history-enabled" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <div class="data-route"><span class="route-dot local"></span><strong>Page + scripts</strong><span class="route-line"></span><span>Your device</span></div>
+        <div class="data-route"><span class="route-dot network"></span><strong>Hostname</strong><span class="route-line"></span><span id="rdap-route">Never leaves device</span></div>
+      </section>
+
+      <section class="settings-card threat-card">
+        <div class="card-heading">
+          <div class="heading-icon threat">!</div>
+          <div><div class="kicker">LOCAL THREAT INTELLIGENCE</div><h2>Community phishing matches <span class="beta">OPT-IN</span></h2><p>Download a public feed on a schedule, hash its hostnames, then match every scanned site entirely on-device.</p></div>
+        </div>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Use the OpenPhish community feed</strong><small>The feed download is visible to its provider, but the site you scan is never sent to it. Community-feed licensing applies.</small></span>
+          <input id="threat-intel" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy"><strong>Block authenticated exact matches with Shield Mode</strong><small>Uses browser-native navigation rules only for exact domains in a fresh Ed25519-signed pack whose key you trusted. Scores, visual similarity, behavior events, and the unsigned community feed never create blocking rules.</small></span>
+          <input id="shield-mode" type="checkbox" role="switch" /><span class="switch"></span>
+        </label>
+        <div class="threat-controls">
+          <div><strong id="threat-summary">No local threat pack</strong><small id="threat-detail">Enable the feature or import an integrity-checked pack.</small></div>
+          <button id="update-threat" class="small-button" type="button">Update now</button>
+          <label class="small-button file-button">Import pack<input id="threat-pack-file" type="file" accept="application/json,.json" /></label>
+        </div>
+        <div class="threat-controls shield-controls">
+          <div><strong id="shield-summary">Shield Mode is off</strong><small id="shield-detail">Trust a publisher key, import its signed pack, then enable blocking.</small></div>
+          <label class="small-button file-button">Trust publisher key<input id="threat-key-file" type="file" accept="application/json,.json" /></label>
+          <button id="clear-threat-keys" class="small-button" type="button">Remove trusted keys</button>
+        </div>
+      </section>
+
+      <section class="settings-card templates-card">
+        <div class="card-heading">
+          <div class="heading-icon visual">◎</div>
+          <div><div class="kicker">VISUAL SIMILARITY LAB</div><h2>Local brand templates <span class="beta">BETA</span></h2><p>Enroll reference screenshots as compact fingerprints. The images are discarded immediately.</p></div>
+        </div>
+
+        <div class="enrollment-grid">
+          <label><span>Brand name</span><input id="brand-name" type="text" placeholder="Example Bank" maxlength="60" /></label>
+          <label><span>Official domains</span><input id="official-domains" type="text" placeholder="example.com, login.example.com" /></label>
+          <label class="file-field">
+            <span>Reference screenshot</span>
+            <input id="template-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp,image/gif" />
+            <span class="file-drop"><b>Choose a screenshot</b><small>PNG, JPEG, WebP, AVIF, BMP or GIF</small></span>
+          </label>
+          <button id="add-template" class="primary-button">Create local fingerprint</button>
+        </div>
+
+        <div class="visual-controls">
+          <label><span>Strong-match threshold</span><input id="visual-threshold" type="range" min="72" max="96" step="1" /><b id="visual-threshold-value">84%</b></label>
+          <div class="pack-buttons">
+            <button id="export-templates" class="small-button" type="button">Export integrity-checked pack</button>
+            <label class="small-button file-button">Import template pack<input id="template-pack-file" type="file" accept="application/json,.json" /></label>
+            <label class="small-button file-button">Trust signing key<input id="template-key-file" type="file" accept="application/json,.json" /></label>
+          </div>
+        </div>
+
+        <div class="fingerprint-note"><span>◈</span><p><strong>No screenshots are saved.</strong> PhishLens stores only a small mathematical fingerprint with no readable text or recoverable pixels.</p></div>
+        <div id="template-list" class="template-list"></div>
+      </section>
+
+      <section class="method-card">
+        <div><div class="kicker">A NOTE ON RESULTS</div><h2>PhishLens is a second opinion, not a guarantee.</h2></div>
+        <p>Legitimate sites can contain unusual code, and malicious sites can look ordinary. Treat findings as evidence to consider alongside your browser’s warnings and your own judgment.</p>
+      </section>
+    </main>
+
+    <footer><img src="assets/logo-mark.svg" alt="" /><span>PhishLens 0.3 · Local-first by design</span></footer>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+name: Bug report
+description: Something in the extension, build, tests, or optional API is broken.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do **not** paste live phishing URLs with credentials, cookies, form values, screenshots of real credentials, or raw page HTML.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Extension popup / scan flow
+        - Content script / page highlighting
+        - Scoring / heuristics
+        - Threat intelligence
+        - Visual similarity
+        - Deep scan monitor
+        - History / report export
+        - Options / permissions
+        - Build / packaging
+        - Optional FastAPI backend
+        - Browser tests / CI
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Edge
+        - Brave
+        - Firefox
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PhishLens version
+      description: From `package.json`, the extension popup, or the release artifact name.
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 / macOS 15 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected versus what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Prefer a safe public demo page or a minimized redacted URL shape (`https://example-lookalike.invalid/login`).
+      placeholder: |
+        1. Load unpacked `extension/dist`
+        2. Open …
+        3. Click Analyze
+        4. Observe …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / evidence
+      description: Redacted console output, exported JSON with secrets removed, or a screenshot of the UI (not of credentials).
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I ran `npm run check` (or note why it was not possible).
+          required: false
+        - label: I removed query strings, credentials, cookies, and form values from this report.
+          required: true

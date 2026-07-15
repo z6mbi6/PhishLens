@@ -1,0 +1,44 @@
+name: Feature request
+description: Propose a capability that fits PhishLens’s local-first privacy model.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature ideas should preserve the privacy boundary: core analysis stays local, network access stays opt-in, and page contents are not uploaded.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What investigation friction or risk does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should PhishLens do? Prefer concrete UX or API behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: privacy-impact
+    attributes:
+      label: Privacy / network impact
+      options:
+        - Fully local / no new network access
+        - Opt-in network only
+        - Would require broader host permissions
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing settings, manual workflows, or other tools that almost solve this.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Mockups, related issues, or calibration notes.

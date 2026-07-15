@@ -1,0 +1,23 @@
+:root { color-scheme:light; --ink:#102a2a; --muted:#667c78; --line:#dce6e1; --lime:#c8f45d; font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+* { box-sizing:border-box; }
+body { min-height:100vh; margin:0; display:grid; place-items:center; padding:28px; background:radial-gradient(circle at 50% 0,rgba(200,244,93,.22),transparent 28rem),#f3f7f2; color:var(--ink); }
+main { width:min(100%,560px); padding:38px; border:1px solid var(--line); border-radius:22px; background:rgba(255,255,255,.94); box-shadow:0 24px 70px rgba(16,42,42,.12); text-align:center; }
+.mark img { width:54px; height:54px; border-radius:15px; }
+.eyebrow { margin:18px 0 8px; color:#789531; font-size:10px; font-weight:850; letter-spacing:1.5px; }
+h1 { margin:0; font-size:34px; letter-spacing:-1.2px; }
+.explanation { max-width:450px; margin:14px auto 22px; color:var(--muted); font-size:15px; line-height:1.6; }
+.site-card { padding:15px 18px; display:flex; flex-direction:column; gap:5px; border:1px solid #e4d3ce; border-radius:12px; background:#fff7f4; text-align:left; overflow-wrap:anywhere; }
+.site-card span { color:#a05c4f; font-size:9px; font-weight:850; letter-spacing:1px; text-transform:uppercase; }
+.site-card strong { font-size:17px; }
+.site-card small { min-height:14px; color:var(--muted); }
+.actions { margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+button { min-height:44px; padding:0 16px; border:1px solid #cbd8d3; border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-weight:760; cursor:pointer; }
+button:hover { background:#f0f5f2; }
+button:disabled { opacity:.55; cursor:wait; }
+button.primary { border-color:var(--ink); background:var(--ink); color:#fff; }
+button.primary:hover { background:#1d4544; }
+.text-button { min-height:34px; margin-top:9px; border:0; background:transparent; color:#58766e; font-size:12px; }
+.privacy { margin:22px 8px 0; color:#7c8d89; font-size:10px; line-height:1.55; }
+.error { margin-top:12px; padding:10px; border-radius:9px; background:#fff0ee; color:#9e463f; font-size:12px; }
+.hidden { display:none; }
+@media(max-width:520px) { main{padding:28px 20px} h1{font-size:29px}.actions{grid-template-columns:1fr} }

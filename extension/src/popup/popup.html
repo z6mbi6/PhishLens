@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhishLens</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/logo-mark.svg" alt="" width="30" height="30" />
+          <span>PhishLens</span>
+        </div>
+        <div class="local-pill"><span></span> On-device</div>
+      </header>
+
+      <main>
+        <section id="loading" class="loading-state" aria-live="polite">
+          <div class="scan-orbit"><div class="scan-core"></div></div>
+          <h1>Looking beneath the surface</h1>
+          <p id="loading-label">Checking the address and visible page signals…</p>
+          <div class="scan-steps" aria-hidden="true">
+            <span class="active"></span><span></span><span></span><span></span>
+          </div>
+        </section>
+
+        <section id="error" class="error-state hidden" aria-live="polite">
+          <div class="error-icon">!</div>
+          <h1>This page can’t be inspected</h1>
+          <p id="error-message">Open a regular website and try again.</p>
+          <button id="retry-button" class="primary-button">Try again</button>
+        </section>
+
+        <section id="results" class="results hidden" aria-live="polite">
+          <div class="site-row">
+            <div class="site-monogram" id="site-monogram">?</div>
+            <div class="site-copy">
+              <div class="eyebrow">CURRENT SITE</div>
+              <div id="site-hostname" class="hostname">—</div>
+              <div id="site-url" class="site-url">—</div>
+            </div>
+            <div id="transport-badge" class="transport-badge">HTTPS</div>
+          </div>
+
+          <div id="verdict-card" class="verdict-card">
+            <div class="score-ring" id="score-ring">
+              <div class="score-inner"><strong id="score-value">0</strong><span>/100</span></div>
+            </div>
+            <div class="verdict-copy">
+              <div class="eyebrow">PHISHLENS VERDICT</div>
+              <h1 id="risk-label">Analyzed</h1>
+              <p id="risk-summary">No summary available.</p>
+            </div>
+          </div>
+
+          <div class="privacy-note" id="privacy-note">
+            <span class="shield-mini">✓</span>
+            <span><strong>Private by default.</strong> Page contents were analyzed locally.</span>
+          </div>
+
+          <nav class="tabs" aria-label="Analysis sections">
+            <button class="tab active" data-tab="overview">Overview</button>
+            <button class="tab" data-tab="evidence">Evidence <span id="finding-count">0</span></button>
+            <button class="tab" data-tab="actions">Actions</button>
+          </nav>
+
+          <div id="tab-overview" class="tab-panel active">
+            <div class="section-heading">
+              <div><span class="eyebrow">SIGNAL CHECK</span><h2>What we found</h2></div>
+              <span id="check-count" class="muted-count"></span>
+            </div>
+            <div id="signal-grid" class="signal-grid"></div>
+
+            <button id="visual-scan-button" class="visual-card">
+              <span class="visual-icon">◎</span>
+              <span class="visual-copy"><strong>Compare page appearance</strong><small id="visual-status">Uses local brand fingerprints only</small></span>
+              <span class="chevron">›</span>
+            </button>
+            <div class="coverage-summary">
+              <div class="eyebrow">SCAN COVERAGE</div>
+              <div id="coverage-list" class="coverage-list"></div>
+            </div>
+          </div>
+
+          <div id="tab-evidence" class="tab-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">EXPLAINED</span><h2>Evidence</h2></div>
+            </div>
+            <div id="findings-list" class="findings-list"></div>
+          </div>
+
+          <div id="tab-actions" class="tab-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">NEXT STEPS</span><h2>What you can do</h2></div>
+            </div>
+            <ol id="recommendations-list" class="recommendations-list"></ol>
+            <div class="action-tools">
+              <button id="copy-evidence-button" class="action-tool" type="button">Copy sanitized evidence</button>
+              <button id="official-site-button" class="action-tool hidden" type="button">Open official site</button>
+              <button id="history-button" class="action-tool" type="button">Investigation history</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="results-footer" class="results-footer hidden">
+        <button id="highlight-button" class="secondary-button"><span>⌖</span> Highlight clues</button>
+        <button id="report-button" class="primary-button"><span>↗</span> Open report</button>
+        <button id="settings-button" class="icon-button" title="Settings" aria-label="Open settings">⚙</button>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

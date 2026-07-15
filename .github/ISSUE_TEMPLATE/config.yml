@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Privacy model
+    url: https://github.com/z6mbi6/PhishLens/blob/main/docs/privacy-model.md
+    about: How PhishLens handles local data, network opt-ins, and trust boundaries.
+  - name: Visual similarity notes
+    url: https://github.com/z6mbi6/PhishLens/blob/main/docs/visual-similarity.md
+    about: Calibration, false positives, and template-pack expectations.

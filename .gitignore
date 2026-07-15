@@ -1,0 +1,47 @@
+# Dependencies and virtualenvs
+node_modules/
+backend/.venv/
+.venv/
+venv/
+
+# Build and test output
+extension/dist/
+test-results/
+playwright-report/
+coverage/
+*.pyc
+__pycache__/
+backend/__pycache__/
+backend/.pytest_cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# Local databases and runtime data
+backend/data/
+backend/phishlens.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.*
+
+# Editor / OS / local agent tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.agents/
+.cursor/
+*.local.*

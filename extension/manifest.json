@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "PhishLens",
+  "version": "0.3.0",
+  "description": "Understand why a website may be risky without sending page contents away.",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "minimum_chrome_version": "121",
+  "permissions": ["activeTab", "alarms", "contextMenus", "declarativeNetRequest", "scripting", "storage", "webNavigation"],
+  "optional_permissions": ["webRequest", "webRequestBlocking"],
+  "optional_host_permissions": [
+    "https://rdap.org/*",
+    "https://data.iana.org/*",
+    "https://raw.githubusercontent.com/*",
+    "http://127.0.0.1:8000/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Analyze this page with PhishLens",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "phishlens_base",
+        "enabled": true,
+        "path": "rules/empty.json"
+      }
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "phishlens@local.invalid",
+      "strict_min_version": "115.0"
+    }
+  }
+}
