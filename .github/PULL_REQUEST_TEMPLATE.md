@@ -17,7 +17,7 @@
 
 ## Test plan
 - [ ] `npm run check`
-- [ ] Manual smoke in Chrome/Edge/Brave and/or Firefox (note which)
+- [ ] Manual smoke in Chrome/Edge/Brave (note which)
 - [ ] Added or updated unit tests where heuristics/scoring changed
 - [ ] `npm run test:e2e` if popup/options/history/report UI changed
 

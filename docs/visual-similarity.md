@@ -80,8 +80,7 @@ collection procedures, and use still need normal legal and security review.
 ## Matching a captured tab
 
 Run this only after a user action or a risk signal justifies capturing the tab.
-The browser permission and API wrapper differ between Firefox and Chrome, but
-both can supply a local data URL:
+Chromium browsers can supply a local data URL via the tabs capture API:
 
 ```ts
 import { createPageFingerprint, fingerprintDomLayout, fingerprintScreenshot, matchPageTemplates } from "../vision";

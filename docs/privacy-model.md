@@ -35,5 +35,5 @@ The content analysis intentionally excludes input values, cookies, page HTML, re
 - Keep the bundled Public Suffix List dependency current and review suffix changes during releases.
 - Calibrate rules and visual thresholds on labeled benign/phishing corpora.
 - Distribute trusted signing keys out-of-band for signed template packs and document provenance/key rotation.
-- Add Firefox real-browser coverage alongside the current isolated Brave/Playwright smoke tests.
+- Expand Chromium-family real-browser coverage beyond the current isolated Brave/Playwright smoke tests.
 - Define organizational retention policy before enabling history by default or adding synchronization; history is currently local, opt-in, capped, and clearable.

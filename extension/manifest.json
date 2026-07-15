@@ -28,8 +28,7 @@
     }
   },
   "background": {
-    "service_worker": "background.js",
-    "scripts": ["background.js"]
+    "service_worker": "background.js"
   },
   "declarative_net_request": {
     "rule_resources": [
@@ -46,11 +45,5 @@
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
-  },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "phishlens@local.invalid",
-      "strict_min_version": "115.0"
-    }
   }
 }

@@ -17,7 +17,7 @@ npm install
 npm run check
 ```
 
-Load `extension/dist` as an unpacked extension (Chrome/Edge/Brave) or temporary add-on (Firefox). See the README for details.
+Load `extension/dist` as an unpacked extension in Chrome, Edge, or Brave. See the README for details.
 
 Optional backend (Python 3.11+):
 

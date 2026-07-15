@@ -34,7 +34,6 @@ body:
         - Chrome
         - Edge
         - Brave
-        - Firefox
         - Other
     validations:
       required: true

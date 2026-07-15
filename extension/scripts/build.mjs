@@ -112,7 +112,7 @@ const config = {
   bundle: true,
   outdir,
   format: "iife",
-  target: ["chrome109", "firefox115"],
+  target: ["chrome109"],
   sourcemap: true,
   minify: false,
   logLevel: "info"

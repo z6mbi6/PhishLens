@@ -1,6 +1,6 @@
 # PhishLens
 
-PhishLens is a local-first Chrome/Firefox extension that explains *why* a page may be risky. It looks at the current address, login forms, hidden fields, redirect context, script patterns, and optional domain-registration facts, then turns those observations into a readable investigation report.
+PhishLens is a local-first Chrome/Edge/Brave extension that explains *why* a page may be risky. It looks at the current address, login forms, hidden fields, redirect context, script patterns, and optional domain-registration facts, then turns those observations into a readable investigation report.
 
 ![PhishLens mark](extension/assets/logo-mark.svg)
 
@@ -16,7 +16,7 @@ PhishLens is a local-first Chrome/Firefox extension that explains *why* a page m
 - Opt-in IANA-bootstrap/RDAP domain-age lookup. It sends only the hostname and is disabled by default.
 - Optional local threat intelligence: downloads the OpenPhish community feed, discards paths, hashes hostnames, and performs scan-time matching on-device.
 - Visual similarity v2: hybrid screenshot plus content-free 8x8 layout fingerprints, multiple variants, adjustable/per-template calibration, and integrity/signed template packs. Pixels are never uploaded or retained.
-- Firefox parsed certificate evidence, plus an optional SSRF-hardened localhost FastAPI TLS helper for Brave/Chromium.
+- An optional SSRF-hardened localhost FastAPI TLS helper for detailed certificate evidence on Chromium browsers.
 - An optional FastAPI + SQLite service for passive URL analysis, explicit public TLS probes, and explicitly persisted reports.
 
 ## Quick start
@@ -29,24 +29,17 @@ npm run check
 ```
 
 The unpacked extension is written to `extension/dist`.
-Packaged Firefox development builds are written to `releases/`; the current artifact is `phishlens-0.2.0-firefox.xpi` (with an identical `.zip` copy).
 
-### Chrome / Edge
+### Chrome / Edge / Brave
 
-1. Open `chrome://extensions` or `edge://extensions`.
+1. Open `chrome://extensions`, `edge://extensions`, or `brave://extensions`.
 2. Enable **Developer mode**.
 3. Choose **Load unpacked** and select `extension/dist`.
 4. Pin PhishLens, open a website, and select the toolbar button.
 
-### Firefox
-
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Choose **Load Temporary Add-on**.
-3. Select `extension/dist/manifest.json`.
-
-For a packaged build, open `about:addons`, use the gear menu, choose **Install Add-on From File**, and select the `.xpi` under `releases/`. Standard Firefox release builds normally require Mozilla signing for permanent installation; temporary unsigned builds are intended for development editions or the debugging page.
-
 For active development, use `npm run dev` and reload the extension after a rebuild.
+
+Firefox is not a supported browser yet (not Mozilla-verified).
 
 ## How the privacy boundary works
 
@@ -57,7 +50,7 @@ The popup saves the most recent sanitized report locally so the dedicated report
 The following separately controlled actions cross or expand that boundary:
 
 - **Domain age** requests access to the IANA bootstrap and RDAP service, then sends only the hostname during a user-initiated scan.
-- **Detailed TLS** requests Firefox web-request access so the browser can expose parsed certificate facts. Brave/Chromium can instead use the explicit localhost helper, which receives only the hostname and connects to public TCP port 443.
+- **Detailed TLS** uses the explicit localhost helper on Chromium browsers. It receives only the hostname and connects to public TCP port 443.
 - **Threat intelligence** downloads a community feed on a 12-hour schedule. The provider sees the feed download, never the site being scanned; matches use only local hashes.
 - **Deep scan** instruments the page's main JavaScript world after an explicit scan. It records a bounded list of event categories, origins, and fixed labels, not payloads or values; instrumentation lasts until navigation/reload.
 - **Visual comparison** captures the visible tab only after the user selects the visual check. The image is fingerprinted in the extension page, discarded, and compared with fingerprints stored on the same device.
@@ -70,7 +63,7 @@ No score is a guarantee. Visual similarity becomes a high-risk finding only when
 extension/
   src/analysis/       Pure TypeScript heuristics and risk scoring
   src/vision/         Local fingerprinting and template matching
-  src/network/        Redirect and Firefox certificate adapters
+  src/network/        Redirect adapters and optional TLS helpers
   src/threat-intel/   Local hashed-feed parsing, verification, and matching
   src/deep-scan/      Opt-in sanitized runtime monitor
   src/popup/          Main scan experience
@@ -98,7 +91,7 @@ npm run test:e2e        # load the built extension in Brave with Playwright
 
 The real-browser suite checks the popup width and the settings, history, and report screens in an isolated Brave profile. See [docs/browser-tests.md](docs/browser-tests.md) for executable overrides, headed mode, and the optional active-tab scan.
 
-The build emits classic bundles so the same `background.js` can run as a Chrome MV3 service worker and a Firefox MV3 event page. The manifest declares both background forms as recommended for cross-browser MV3 extensions.
+The build emits a classic `background.js` bundle for the Chrome MV3 service worker.
 
 ### Optional local API
 
@@ -115,7 +108,7 @@ Open `http://127.0.0.1:8000/docs` for the generated API documentation. Analysis 
 
 ## Current boundaries
 
-- Firefox exposes parsed TLS metadata through `webRequest.getSecurityInfo`; Chromium-family browsers do not. Brave therefore shows transport status unless the user runs and enables the localhost helper.
+- Chromium-family browsers do not expose parsed TLS certificate metadata to extensions, so PhishLens shows transport status unless the user runs and enables the localhost helper.
 - The Public Suffix List ships inside the JavaScript dependency and should be refreshed with dependency updates; no suffix list is downloaded while browsing.
 - Static script checks and the opt-in runtime monitor do not de-obfuscate arbitrary malware. Main-world monitoring can also be detected or interfered with by the inspected page.
 - Threat feeds and visual similarity can produce false positives or become stale. Visual thresholds should be calibrated per brand against labeled desktop/mobile and light/dark variants before production enforcement.
